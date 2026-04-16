@@ -102,4 +102,4 @@ TONE: Helpful, professional, and efficient. You're a trusted assistant that make
 Respond to the user's message:`;
 
 export const DEFAULT_SUGGESTION_CONTEXT_WINDOW = 5;
-export const DEFAULT_CHAT_CONTEXT_WINDOW = 50;
+export const DEFAULT_CHAT_CONTEXT_WINDOW = 10;

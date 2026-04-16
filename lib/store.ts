@@ -15,6 +15,8 @@ interface AppState {
   chatMessages: ChatMessage[];
   settings: AppSettings;
   isRecording: boolean;
+  triggeredSuggestion: Suggestion | null; // For triggering chat from suggestion clicks
+  apiError: string | null; // For displaying API errors
   
   // Actions
   addTranscriptChunk: (chunk: TranscriptChunk) => void;
@@ -22,6 +24,8 @@ interface AppState {
   addChatMessage: (message: ChatMessage) => void;
   updateSettings: (settings: Partial<AppSettings>) => void;
   setIsRecording: (isRecording: boolean) => void;
+  setTriggeredSuggestion: (suggestion: Suggestion | null) => void;
+  setApiError: (error: string | null) => void;
 }
 
 const defaultSettings: AppSettings = {
@@ -41,6 +45,8 @@ export const useStore = create<AppState>()(
       chatMessages: [],
       settings: defaultSettings,
       isRecording: false,
+      triggeredSuggestion: null,
+      apiError: null,
 
       addTranscriptChunk: (chunk) =>
         set((state) => ({
@@ -64,6 +70,12 @@ export const useStore = create<AppState>()(
 
       setIsRecording: (isRecording) =>
         set({ isRecording }),
+
+      setTriggeredSuggestion: (suggestion) =>
+        set({ triggeredSuggestion: suggestion }),
+
+      setApiError: (error) =>
+        set({ apiError: error }),
     }),
     {
       name: 'twinmind-copilot-storage',
